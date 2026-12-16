@@ -42,3 +42,9 @@ func TestErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestReduceAndFilter(t *testing.T) {
+	check(t, "x = 1..10\nx !+; x !max; x !*", "55\n10\n3628800")
+	check(t, "[3 -1 4] ?(>0) *2 !+", "14")
+	check(t, "[[1 2] [3 4]] !+{0}", "[4 6]")
+}
