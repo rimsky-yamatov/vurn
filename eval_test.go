@@ -48,3 +48,10 @@ func TestReduceAndFilter(t *testing.T) {
 	check(t, "[3 -1 4] ?(>0) *2 !+", "14")
 	check(t, "[[1 2] [3 4]] !+{0}", "[4 6]")
 }
+
+func TestScan(t *testing.T) {
+	check(t, "[1 2 3] >>+", "[1 3 6]")
+	check(t, "[1 2 3] <<+", "[6 5 3]")
+	check(t, "[1 5 2] >>max", "[1 5 5]")
+	check(t, "[[1 2] [3 4]] >>+{0}", "[[1 2] [4 6]]")
+}
