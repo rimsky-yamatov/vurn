@@ -21,6 +21,13 @@ func (n *Rewrite) Eval(e *Env) (Value, error) {
 	if !ok || len(a.Shape) != 1 {
 		return nil, at(n.pos, errf("~ needs a 1-D array"))
 	}
+	if dir := n.sortDirection(); dir != 0 && !slices.Contains(a.Data, Value(nil)) {
+		out, err := sortValues(a.Data, dir)
+		if err != nil {
+			return nil, at(n.pos, err)
+		}
+		return vector(out), nil
+	}
 	data := slices.Clone(a.Data)
 	scope := e.child()
 	for range maxRounds {
