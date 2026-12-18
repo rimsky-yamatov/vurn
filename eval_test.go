@@ -55,3 +55,9 @@ func TestScan(t *testing.T) {
 	check(t, "[1 5 2] >>max", "[1 5 5]")
 	check(t, "[[1 2] [3 4]] >>+{0}", "[[1 2] [4 6]]")
 }
+
+func TestRewrite(t *testing.T) {
+	check(t, "[5 2 4 1 3] ~(a>b: b a)", "[1 2 3 4 5]")
+	check(t, "double(x) = (x < 100: x * 2) | x\n1 ~double", "128")
+	check(t, "1 ^10 (*2)", "1024")
+}
