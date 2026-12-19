@@ -61,3 +61,10 @@ func TestRewrite(t *testing.T) {
 	check(t, "double(x) = (x < 100: x * 2) | x\n1 ~double", "128")
 	check(t, "1 ^10 (*2)", "1024")
 }
+
+func TestBuiltins(t *testing.T) {
+	check(t, "[3 1 3 2] .sort .uniq", "[1 2 3]")
+	check(t, "[\"ab\" \"cd\"] ?has(\"c\")", "[cd]")
+	check(t, "\"a,b\" .split(\",\") .join(\"-\")", "a-b")
+	check(t, "1..6 ?even", "[2 4 6]")
+}
