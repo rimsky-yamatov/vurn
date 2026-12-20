@@ -1,5 +1,11 @@
 package main
 
+import (
+	"bufio"
+	"io"
+	"os"
+)
+
 // Env holds variables. Assignment is always local; lookup walks outward.
 type Env struct {
 	vars   map[string]Value
@@ -11,10 +17,18 @@ type Env struct {
 type Runtime struct {
 	funcs map[string]*Func
 	depth int
+	in    *bufio.Reader
+	out   io.Writer
+	errw  io.Writer
 }
 
 func newEnv() *Env {
-	return &Env{vars: map[string]Value{}, rt: &Runtime{funcs: map[string]*Func{}}}
+	return &Env{vars: map[string]Value{}, rt: &Runtime{
+		funcs: map[string]*Func{},
+		in:    bufio.NewReader(os.Stdin),
+		out:   os.Stdout,
+		errw:  os.Stderr,
+	}}
 }
 
 func (e *Env) child() *Env { return &Env{vars: map[string]Value{}, parent: e, rt: e.rt} }
