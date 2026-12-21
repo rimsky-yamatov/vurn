@@ -21,5 +21,5 @@ type Token struct {
 
 var keywords = map[string]bool{
 	"and": true, "or": true, "not": true, "in": true, "out": true,
-	"err": true, "none": true, "true": true, "false": true,
+	"err": true, "last": true, "none": true, "true": true, "false": true,
 }

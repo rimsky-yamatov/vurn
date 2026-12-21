@@ -189,6 +189,9 @@ func (p *parser) primary() Node {
 		case "none":
 			p.next()
 			return &Lit{b, nil}
+		case "last":
+			p.next()
+			return &Ident{b, "last"}
 		case "in":
 			if parseInput != nil {
 				return parseInput(p)
