@@ -37,6 +37,9 @@ func init() {
 	}
 	stages["!"] = func(p *parser, x Node, pos Pos) Node {
 		r := &Reduce{base: base{pos}, X: x, Op: p.reducerName()}
+		if p.adjacent("[") {
+			return p.window(x, r.Op, pos)
+		}
 		if p.adjacent("{") {
 			p.next()
 			r.Axis = p.next().Text
