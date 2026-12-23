@@ -28,6 +28,9 @@ func binary(op string, a, b Value) (Value, error) {
 	case "==", "!=", "<", "<=", ">", ">=":
 		return compare(op, a, b)
 	}
+	if op == "+" || op == "-" || op == "*" {
+		a, b = boolToInt(a), boolToInt(b) // counting: true is 1
+	}
 	if x, ok := a.(int64); ok {
 		if y, ok := b.(int64); ok && op != "/" {
 			return intOp(op, x, y)
