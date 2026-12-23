@@ -12,7 +12,7 @@ func run(env *Env, src string, show func(Value)) error {
 			return at(n.Position(), err)
 		}
 		switch n.(type) {
-		case *Assign, *Define:
+		case *Assign, *Define, *Sink:
 		default:
 			if show != nil {
 				show(v)

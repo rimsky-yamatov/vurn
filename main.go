@@ -6,22 +6,57 @@ import (
 	"strings"
 )
 
-func main() {
-	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: vurn <file.vurn | code>")
-		os.Exit(2)
+var version = "0.1.0"
+
+const usage = `usage:
+  vurn               start the REPL
+  vurn file.vurn     run a file
+  vurn 'code'        run a one-liner
+
+flags:
+  --deterministic    add floats strictly left to right (always on in 0.1)
+  --version          print the version
+  --help             show this help
+`
+
+func main() { os.Exit(cli(newEnv(), os.Args[1:])) }
+
+func cli(env *Env, args []string) int {
+	var rest []string
+	for _, a := range args {
+		switch a {
+		case "--deterministic":
+		case "--version":
+			fmt.Fprintln(env.rt.out, "vurn", version)
+			return 0
+		case "--help", "-h":
+			fmt.Fprint(env.rt.out, usage)
+			return 0
+		default:
+			rest = append(rest, a)
+		}
 	}
-	src := os.Args[1]
+	switch len(rest) {
+	case 0:
+		repl(env)
+		return 0
+	case 1:
+	default:
+		fmt.Fprint(env.rt.errw, usage)
+		return 2
+	}
+	src := rest[0]
 	if strings.HasSuffix(src, ".vurn") {
 		b, err := os.ReadFile(src)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "vurn:", err)
-			os.Exit(1)
+			fmt.Fprintln(env.rt.errw, "vurn:", err)
+			return 1
 		}
 		src = string(b)
 	}
-	if err := run(newEnv(), src, nil); err != nil {
-		fmt.Fprintln(os.Stderr, "vurn:", err)
-		os.Exit(1)
+	if err := run(env, src, nil); err != nil {
+		fmt.Fprintln(env.rt.errw, "vurn:", err)
+		return 1
 	}
+	return 0
 }
