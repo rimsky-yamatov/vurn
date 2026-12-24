@@ -1,5 +1,8 @@
 package main
 
+// maxTokens bounds parser recursion on hostile input.
+const maxTokens = 100_000
+
 // parse turns source text into a list of statements.
 func parse(src string) (prog []Node, err error) {
 	toks, err := lex(src)
@@ -15,6 +18,9 @@ func parse(src string) (prog []Node, err error) {
 			err = e
 		}
 	}()
+	if len(toks) > maxTokens {
+		return nil, errf("program too large")
+	}
 	p := &parser{toks: toks}
 	for p.separators(); p.peek().Kind != EOF; p.separators() {
 		prog = append(prog, p.statement())
