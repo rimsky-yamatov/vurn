@@ -1,0 +1,16 @@
+# Conway's Game of Life: a blinker.
+life(g) =
+    n = g !+[3x3] - g
+    n == 3 or g and n == 2
+
+show(g) = (g: "#") | "."
+
+g = [[0 0 0 0 0]
+     [0 0 1 0 0]
+     [0 0 1 0 0]
+     [0 0 1 0 0]
+     [0 0 0 0 0]] == 1
+
+show(g) -> out
+"" -> out
+g .life .show -> out
