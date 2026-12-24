@@ -1,0 +1,4 @@
+# Matrix multiplication with named axes.
+a = [[1 2] [3 4]]
+b = [[5 6] [7 8]]
+a{i k} * b{k j} !+{k} -> out
