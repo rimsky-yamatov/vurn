@@ -1,0 +1,2 @@
+# Sum of the positive numbers on stdin.
+in ints ?(>0) !+ -> out
