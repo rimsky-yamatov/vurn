@@ -28,3 +28,39 @@ git clone https://github.com/rimsky-yamatov/vurn.git
 cd vurn
 make build
 ```
+
+## 使い方
+
+```sh
+vurn                        # REPL
+vurn examples/life.vurn     # ファイルを実行
+vurn 'in lines ?has("ERROR") -> out' < log.txt
+```
+
+| 書き方 | 意味 |
+|---|---|
+| `x !+` `x !max` | 潰す(集約) |
+| `x >>+` | 流す(累積) |
+| `x ~(a>b: b a)` | 落ち着くまで揺する(この形はソート) |
+| `x ?(>0)` | 絞る |
+| `c: v` / `a \| b` | 条件付きの値 / 空を埋める |
+| `x[-1]` `x[+1]` | 隣の要素 |
+| `g !+[3x3]` | 近傍の和 |
+| `a{i k} * b{k j} !+{k}` | 行列積 |
+| `-> out` `in ints` | 入出力 |
+
+## ドキュメント
+
+- [チュートリアル](docs/tutorial.md)
+- [言語仕様](docs/spec.md)
+- [サンプル](examples/)
+
+## 現状
+
+v0.1はツリーを直接評価するインタプリタです。並列化とループ融合は未実装です。
+
+## 開発
+
+```sh
+make test
+```
