@@ -1,0 +1,5 @@
+# Longest Collatz chain below 3000, computed in parallel with &.
+next(n) = (n %% 2: n // 2) | 3 * n + 1
+steps(n) = (n == 1: 0) | 1 + steps(next(n))
+lengths = 1..3000 &steps
+lengths !max -> out

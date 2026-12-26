@@ -1,0 +1,7 @@
+# Mandelbrot set, one pixel per task.
+iter(a, b, x, y, k) = (k >= 30 or x * x + y * y > 4.0: k) | iter(a, b, x * x - y * y + a, 2 * x * y + b, k + 1)
+pixel(i) = iter((i % 48) / 20.0 - 1.8, (i // 48) / 8.0 - 1.0, 0.0, 0.0, 0)
+m = 0..(48 * 17 - 1) &pixel
+rows = chunk((m >= 30: "#") | ".", 48)
+line(r) = rows[r, 0..47] .join("")
+0..16 &line -> out
