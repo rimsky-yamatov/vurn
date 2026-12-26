@@ -30,3 +30,7 @@ func TestUse(t *testing.T) {
 func TestSeq(t *testing.T) {
 	check(t, "seq(3, 1, -1); seq(0, 10, 5); seq(1, 0, 1)", "[3 2 1]\n[0 5 10]\n[]")
 }
+
+func TestFmt(t *testing.T) {
+	check(t, "fmt([1 2.5], 2)", "[1.00 2.50]")
+}
