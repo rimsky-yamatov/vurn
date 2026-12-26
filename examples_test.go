@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestExamples(t *testing.T) {
@@ -28,6 +29,7 @@ func TestExamples(t *testing.T) {
 		var out strings.Builder
 		env.rt.in = bufio.NewReader(strings.NewReader(string(input)))
 		env.rt.out = &out
+		env.rt.sleep = func(time.Duration) {} // no real waiting
 		if err := run(env, string(src), nil); err != nil {
 			t.Errorf("%s: %v", f, err)
 		} else if out.String() != string(want) {

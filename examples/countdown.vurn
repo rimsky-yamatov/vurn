@@ -1,0 +1,3 @@
+# Count down once a second.
+seq(10, 1, -1) -> out every 1
+"発射!" -> out
