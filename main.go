@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 )
@@ -58,6 +59,7 @@ func cli(env *Env, args []string) int {
 		return 2
 	}
 	src := rest[0]
+	src0 := src
 	if strings.HasSuffix(src, ".vurn") {
 		b, err := os.ReadFile(src)
 		if err != nil {
@@ -65,6 +67,7 @@ func cli(env *Env, args []string) int {
 			return 1
 		}
 		src = string(b)
+		env.rt.dir = filepath.Dir(src0)
 	}
 	if err := run(env, src, nil); err != nil {
 		fmt.Fprintln(env.rt.errw, "vurn:", err)

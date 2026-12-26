@@ -19,6 +19,9 @@ type Runtime struct {
 	funcs map[string]*Func
 	depth int
 
+	dir  string          // base directory for use
+	used map[string]bool // files already loaded
+
 	threads       int
 	deterministic bool
 	in            *bufio.Reader

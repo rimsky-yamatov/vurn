@@ -39,6 +39,10 @@ func (p *parser) separators() {
 
 func (p *parser) statement() Node {
 	t := p.peek()
+	if t.Text == "use" && t.Kind == IDENT && p.peekAt(1).Kind == STRING {
+		p.next()
+		return &Use{base{t.Pos}, p.next().Text}
+	}
 	if t.Kind == IDENT && !keywords[t.Text] {
 		if p.peekAt(1).Text == "=" {
 			p.next()

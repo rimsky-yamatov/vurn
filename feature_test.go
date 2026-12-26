@@ -22,3 +22,7 @@ func TestGroups(t *testing.T) {
 	src := "k = [\"a\" \"b\" \"a\"]\nv = [1 2 5]\nuniq(k); countby(k); sumby(v, k); maxby(v, k); meanby(v, k)"
 	check(t, src, "[a b]\n[2 1]\n[6 2]\n[5 2]\n[3.0 2.0]")
 }
+
+func TestUse(t *testing.T) {
+	check(t, "use \"testdata/lib.vurn\"\nuse \"testdata/lib.vurn\"\ndouble(4)", "8")
+}
