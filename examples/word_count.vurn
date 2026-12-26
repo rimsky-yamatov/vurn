@@ -1,0 +1,5 @@
+# Count each word on one line.
+words = in str .split(" ")
+count(w) = words ?(== w) .len
+u = words .uniq
+u + ": " + str(u &count) -> out

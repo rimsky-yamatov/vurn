@@ -1,0 +1,4 @@
+# Are the brackets balanced?
+s = in str .split("")
+d = (s == "(": 1) | (s == ")": -1) | 0
+(d >>+ !min) >= 0 and (d !+) == 0 -> out
