@@ -36,5 +36,5 @@ func (n *Ident) Eval(e *Env) (Value, error) {
 	if f, ok := e.rt.funcs[n.Name]; ok && len(f.Params) == 0 {
 		return e.apply(n.Name, nil)
 	}
-	return nil, at(n.pos, errf("undefined name %q", n.Name))
+	return nil, at(n.pos, errf("undefined name %q%s", n.Name, e.suggest(n.Name)))
 }

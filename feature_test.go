@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestStringBuiltins(t *testing.T) {
 	check(t, "[\" Ab \" \"cd\"] .trim .upper", "[AB CD]")
@@ -33,4 +36,11 @@ func TestSeq(t *testing.T) {
 
 func TestFmt(t *testing.T) {
 	check(t, "fmt([1 2.5], 2)", "[1.00 2.50]")
+}
+
+func TestSuggest(t *testing.T) {
+	_, err := evalString("total = 1\ntotl")
+	if err == nil || !strings.Contains(err.Error(), "did you mean total?") {
+		t.Fatal(err)
+	}
 }

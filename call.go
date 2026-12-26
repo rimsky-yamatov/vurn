@@ -42,5 +42,5 @@ func (e *Env) apply(name string, args []Value) (Value, error) {
 	if b, ok := builtins[name]; ok {
 		return b(args)
 	}
-	return nil, errf("unknown function %q", name)
+	return nil, errf("unknown function %q%s", name, e.suggest(name))
 }
