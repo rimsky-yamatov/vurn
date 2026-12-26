@@ -1,0 +1,6 @@
+# Total amount per item. The first line is a header.
+t = in csv
+rows = 1..(shape(t)[0] - 1)
+item = t[rows, 0]
+amount = int(t[rows, 1])
+uniq(item) + ": " + str(sumby(amount, item)) -> out

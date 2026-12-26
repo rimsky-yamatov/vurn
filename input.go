@@ -54,6 +54,8 @@ func convert(kind, text string) (Value, error) {
 	switch kind {
 	case "str":
 		return strings.TrimRight(text, "\r\n"), nil
+	case "csv":
+		return parseCSV(text)
 	case "lines":
 		text = strings.TrimSuffix(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 		out := []Value{}
@@ -91,7 +93,7 @@ func parseNumber(kind, s string) (Value, error) {
 }
 
 func init() {
-	kinds := map[string]bool{"int": true, "float": true, "str": true, "ints": true, "floats": true, "lines": true}
+	kinds := map[string]bool{"int": true, "float": true, "str": true, "ints": true, "floats": true, "lines": true, "csv": true}
 	parseInput = func(p *parser) Node {
 		t := p.next() // "in"
 		n := &Input{base: base{t.Pos}, Kind: "lines"}
@@ -99,7 +101,7 @@ func init() {
 			p.next()
 			n.Kind = k.Text
 		} else if k.Kind != STRING {
-			p.fail("expected int, float, str, ints, floats, lines or a file name")
+			p.fail("expected int, float, str, ints, floats, lines, csv or a file name")
 		}
 		if p.peek().Kind == STRING {
 			n.Path = p.primary()
