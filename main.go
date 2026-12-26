@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -15,6 +16,7 @@ const usage = `usage:
 
 flags:
   --deterministic    add floats strictly left to right (no chunked sums)
+  --threads=N        number of worker threads (default: CPU count)
   --version          print the version
   --help             show this help
 `
@@ -24,6 +26,15 @@ func main() { os.Exit(cli(newEnv(), os.Args[1:])) }
 func cli(env *Env, args []string) int {
 	var rest []string
 	for _, a := range args {
+		if s, ok := strings.CutPrefix(a, "--threads="); ok {
+			n, err := strconv.Atoi(s)
+			if err != nil || n < 1 || n > 1024 {
+				fmt.Fprintln(env.rt.errw, "vurn: --threads needs a number from 1 to 1024")
+				return 2
+			}
+			env.rt.threads = n
+			continue
+		}
 		switch a {
 		case "--deterministic":
 			env.rt.deterministic = true
