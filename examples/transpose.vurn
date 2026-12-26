@@ -1,0 +1,5 @@
+# Reshape, transpose and reduce along an axis.
+m = reshape(1..6, [2 3])
+transpose(m) -> out
+m !+{0} -> out
+m !+{1} -> out

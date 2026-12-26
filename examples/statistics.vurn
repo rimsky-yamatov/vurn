@@ -1,0 +1,8 @@
+# Mean, variance and standard deviation.
+x = [2 4 4 4 5 5 7 9]
+m = x !mean
+d = x - m
+v = (d * d) !mean
+m -> out
+v -> out
+sqrt(v) -> out
