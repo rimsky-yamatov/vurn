@@ -20,6 +20,12 @@ func repl(env *Env) {
 			fmt.Fprintln(env.rt.out)
 			return
 		}
+		if strings.HasPrefix(strings.TrimSpace(src), ":") {
+			if command(env, strings.TrimSpace(src)) {
+				return
+			}
+			continue
+		}
 		if strings.HasSuffix(strings.TrimSpace(src), "=") {
 			for {
 				more, ok := read("  ... ")
