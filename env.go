@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"runtime"
+	"time"
 )
 
 // Env holds variables. Assignment is always local; lookup walks outward.
@@ -18,6 +19,7 @@ type Env struct {
 type Runtime struct {
 	funcs map[string]*Func
 	depth int
+	sleep func(time.Duration) // replaced in tests
 
 	dir  string          // base directory for use
 	used map[string]bool // files already loaded
@@ -36,6 +38,7 @@ func newEnv() *Env {
 		out:   os.Stdout,
 		errw:  os.Stderr,
 
+		sleep:   time.Sleep,
 		threads: runtime.NumCPU(),
 	}}
 }

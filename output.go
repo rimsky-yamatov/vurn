@@ -13,6 +13,7 @@ type Sink struct {
 	Stream string // "out" or "err"
 	Path   Node   // nil for the standard stream
 	Append bool
+	Every  Node // seconds between lines, or nil
 }
 
 func (*Sink) isStage() {}
@@ -27,6 +28,9 @@ func (n *Sink) Eval(e *Env) (Value, error) {
 		w := e.rt.out
 		if n.Stream == "err" {
 			w = e.rt.errw
+		}
+		if n.Every != nil {
+			return v, at(n.pos, n.paced(e, w, text))
 		}
 		_, err = io.WriteString(w, text)
 		return v, at(n.pos, err)
@@ -93,6 +97,12 @@ func init() {
 			s.Stream = p.next().Text
 			if p.peek().Kind == STRING {
 				s.Path = p.primary()
+			}
+			if p.accept("every") {
+				if s.Path != nil {
+					p.fail("every works only with the standard streams")
+				}
+				s.Every = p.unary()
 			}
 			return s
 		}
