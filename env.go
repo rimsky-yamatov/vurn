@@ -19,6 +19,7 @@ type Env struct {
 type Runtime struct {
 	funcs map[string]*Func
 	depth int
+	args  []Value             // command line arguments after the program
 	sleep func(time.Duration) // replaced in tests
 
 	dir  string          // base directory for use

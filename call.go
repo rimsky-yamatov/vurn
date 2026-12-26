@@ -36,6 +36,9 @@ func (e *Env) apply(name string, args []Value) (Value, error) {
 		}
 		return res, nil
 	}
+	if name == "args" && len(args) == 0 {
+		return vector(e.rt.args), nil
+	}
 	if b, ok := builtins[name]; ok {
 		return b(args)
 	}

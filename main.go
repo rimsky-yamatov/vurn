@@ -14,6 +14,7 @@ const usage = `usage:
   vurn               start the REPL
   vurn file.vurn     run a file
   vurn 'code'        run a one-liner
+  vurn file.vurn a b   args() is [a b]
 
 flags:
   --deterministic    add floats strictly left to right (no chunked sums)
@@ -49,14 +50,12 @@ func cli(env *Env, args []string) int {
 			rest = append(rest, a)
 		}
 	}
-	switch len(rest) {
-	case 0:
+	if len(rest) == 0 {
 		repl(env)
 		return 0
-	case 1:
-	default:
-		fmt.Fprint(env.rt.errw, usage)
-		return 2
+	}
+	for _, a := range rest[1:] {
+		env.rt.args = append(env.rt.args, a)
 	}
 	src := rest[0]
 	src0 := src

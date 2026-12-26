@@ -16,3 +16,12 @@ func TestCLI(t *testing.T) {
 		t.Fatal(code, errs.String())
 	}
 }
+
+func TestArgs(t *testing.T) {
+	env := newEnv()
+	var out strings.Builder
+	env.rt.out = &out
+	if code := cli(env, []string{"int(args()) !+ -> out", "2", "-5"}); code != 0 || out.String() != "-3\n" {
+		t.Fatal(code, out.String())
+	}
+}
