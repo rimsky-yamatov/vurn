@@ -12,3 +12,8 @@ func TestNumberBuiltins(t *testing.T) {
 	check(t, "[1.4 -1.6] .round; max([1 5], 3); pow(2, 10)", "[1 -2]\n[3 5]\n1024.0")
 	check(t, "(rand(5, 1) == rand(5, 1)) !and", "true")
 }
+
+func TestOrder(t *testing.T) {
+	check(t, "order([30 10 20]); sortby([\"c\" \"a\" \"b\"], [3 1 2])", "[1 2 0]\n[a b c]")
+	check(t, "pick([1 2 3], [1 2 3] > 1); find([5 6], 6)", "[2 3]\n1")
+}
