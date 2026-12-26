@@ -26,3 +26,7 @@ func TestGroups(t *testing.T) {
 func TestUse(t *testing.T) {
 	check(t, "use \"testdata/lib.vurn\"\nuse \"testdata/lib.vurn\"\ndouble(4)", "8")
 }
+
+func TestSeq(t *testing.T) {
+	check(t, "seq(3, 1, -1); seq(0, 10, 5); seq(1, 0, 1)", "[3 2 1]\n[0 5 10]\n[]")
+}
