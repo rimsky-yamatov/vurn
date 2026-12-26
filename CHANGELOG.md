@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- String, rounding, random, ordering and grouping builtins
+- CSV input, `use`, REPL commands
+
 ## 0.2.0
 
 - Parallel element-wise operators, reductions and windows

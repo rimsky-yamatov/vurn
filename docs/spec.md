@@ -1,5 +1,5 @@
 ---
-title: 言語仕様 v0.2
+title: 言語仕様 v0.3
 ---
 
 ## 字句
@@ -90,6 +90,16 @@ int(64bit)、float(64bit)、str、bool、none、長方形のN次元配列。
 | `reshape(x, [r c])` `flat(x)` `transpose(m)` | 形の変更 |
 | `full(v, [r c])` | 同じ値で埋めた配列 |
 | `take(x, n)` `drop(x, n)` | 先頭を取る・捨てる |
+| `upper lower trim` `starts(s, t)` `ends(s, t)` `replace(s, a, b)` | 文字列操作(要素ごと) |
+| `floor ceil round` `max(a, b)` `min(a, b)` `pow(a, b)` | 数値 |
+| `rand(n, seed)` | 0以上1未満の乱数。同じ版と種なら同じ列 |
+| `order(x)` `sortby(x, keys)` `pick(x, mask)` `find(x, v)` | 並べ替えと選択 |
+| `countby(k)` `sumby(v, k)` `maxby` `minby` `meanby` | グループ集計。結果は `uniq(k)` の順 |
+
+## CSVと他ファイル
+
+`in csv`、`in csv "file"` は文字列の2次元配列。各行の列数は同じであること。
+`use "lib.vurn"` は別のファイルを1回だけ読み込む。パスは書いたファイルからの相対。
 
 ## 並列実行
 

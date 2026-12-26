@@ -51,6 +51,15 @@ vurn 'in lines ?has("ERROR") -> out' < log.txt
 | `a{i k} * b{k j} !+{k}` | 行列積 |
 | `-> out` `in ints` | 入出力 |
 
+グループ集計、CSV、文字列操作も使えます。
+
+```
+t = in csv
+sumby(int(t[1..2, 1]), t[1..2, 0]) -> out
+```
+
+REPLでは `:vars` `:funcs` `:builtins` `:quit` が使えます。
+
 ## ドキュメント
 
 - [チュートリアル](docs/tutorial.md)
