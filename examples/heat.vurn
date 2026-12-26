@@ -1,0 +1,4 @@
+# Heat spreading along a rod.
+step(t) = t !mean[3]
+t = [100 0 0 0 0 0]
+t ^3 step -> out
