@@ -51,4 +51,22 @@ vurn> mean(x)
 3.0
 ```
 
+## 窓で見る
+
+```
+vurn> x !+[3 valid]
+[6 9 12]
+vurn> x !mean[3 valid]
+[2.0 3.0 4.0]
+```
+
+## 並列に実行する
+
+```
+vurn> square(n) = n * n
+
+vurn> x &square
+[1 4 9 16 25]
+```
+
 [トップへ](index.html)
