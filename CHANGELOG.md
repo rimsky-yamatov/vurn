@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- `seq`, `-> out every`, `args()`, `fmt`
+- "did you mean" hints for unknown names
+
 ## 0.3.0
 
 - String, rounding, random, ordering and grouping builtins

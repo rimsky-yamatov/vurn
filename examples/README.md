@@ -9,4 +9,4 @@
 | ウィンドウ | `moving_average` `sliding_window` `blur` `edges` `heat` `life` |
 | 行列 | `matmul` `transpose` |
 | 数値 | `fizzbuzz` `primes` `pascal` `statistics` `max_subarray` |
-| 入力と文字列 | `sum_positive` `temperature` `grep_error` `brackets` `word_count` `sales` |
+| 入力と文字列 | `sum_positive` `temperature` `grep_error` `brackets` `word_count` `sales` `countdown` |

@@ -58,6 +58,10 @@ t = in csv
 sumby(int(t[1..2, 1]), t[1..2, 0]) -> out
 ```
 
+```
+seq(10, 1, -1) -> out every 1   # 1秒ごとのカウントダウン
+```
+
 REPLでは `:vars` `:funcs` `:builtins` `:quit` が使えます。
 
 ## ドキュメント

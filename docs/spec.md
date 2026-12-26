@@ -1,5 +1,5 @@
 ---
-title: 言語仕様 v0.3
+title: 言語仕様 v0.4
 ---
 
 ## 字句
@@ -95,6 +95,12 @@ int(64bit)、float(64bit)、str、bool、none、長方形のN次元配列。
 | `rand(n, seed)` | 0以上1未満の乱数。同じ版と種なら同じ列 |
 | `order(x)` `sortby(x, keys)` `pick(x, mask)` `find(x, v)` | 並べ替えと選択 |
 | `countby(k)` `sumby(v, k)` `maxby` `minby` `meanby` | グループ集計。結果は `uniq(k)` の順 |
+
+## 時間差の出力と引数
+
+`-> out every 1` は1行ごとに指定の秒数(0〜3600)だけ待つ。標準出力と標準エラーで使える。
+`args()` はプログラムより後ろのコマンドライン引数を文字列の配列で返す。
+`seq(from, to, step)` は刻み付きの数列で、降順も作れる。`fmt(x, n)` は小数点以下n桁の文字列にする。
 
 ## CSVと他ファイル
 
