@@ -14,7 +14,7 @@ const usage = `usage:
   vurn 'code'        run a one-liner
 
 flags:
-  --deterministic    add floats strictly left to right (always on in 0.1)
+  --deterministic    add floats strictly left to right (no chunked sums)
   --version          print the version
   --help             show this help
 `
@@ -26,6 +26,7 @@ func cli(env *Env, args []string) int {
 	for _, a := range args {
 		switch a {
 		case "--deterministic":
+			env.rt.deterministic = true
 		case "--version":
 			fmt.Fprintln(env.rt.out, "vurn", version)
 			return 0

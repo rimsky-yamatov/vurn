@@ -31,3 +31,8 @@ func TestParallelFor(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestParallelReduce(t *testing.T) {
+	check(t, "x = 1..100000\nx !+; x !max; (x * 2) !+", "5000050000\n100000\n10000100000")
+	check(t, "[1 2 6] !mean", "3.0")
+}

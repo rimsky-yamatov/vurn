@@ -21,11 +21,11 @@ func (n *Reduce) Eval(e *Env) (Value, error) {
 	f := reducerFor(e, n.Op)
 	a, ok := v.(*Array)
 	if !ok {
-		r, err := fold(n.Op, f, []Value{v})
+		r, err := aggregate(n.Op, f, []Value{v})
 		return r, at(n.pos, err)
 	}
 	if n.Axis == "" {
-		r, err := fold(n.Op, f, a.Data)
+		r, err := e.reduceAll(n.Op, a.Data)
 		return r, at(n.pos, err)
 	}
 	axis, err := a.axis(n.Axis)
@@ -38,16 +38,29 @@ func (n *Reduce) Eval(e *Env) (Value, error) {
 		names = slices.Delete(slices.Clone(a.Axes), axis, axis+1)
 	}
 	out := make([]Value, size(shape))
-	for off := range out {
-		full := slices.Insert(unravel(off, shape), axis, 0)
-		line := make([]Value, a.Shape[axis])
-		for i := range line {
-			full[axis] = i
-			line[i] = a.Data[ravel(full, a.Shape)]
+	threads := 1
+	if pureReducer(n.Op) && len(a.Data) >= 2*grain {
+		threads = e.rt.threads
+	}
+	chunk := max(1, grain/max(1, a.Shape[axis]))
+	err = parallelFor(threads, len(out), chunk, func(lo, hi int) error {
+		for off := lo; off < hi; off++ {
+			full := slices.Insert(unravel(off, shape), axis, 0)
+			line := make([]Value, a.Shape[axis])
+			for i := range line {
+				full[axis] = i
+				line[i] = a.Data[ravel(full, a.Shape)]
+			}
+			v, err := aggregate(n.Op, f, line)
+			if err != nil {
+				return err
+			}
+			out[off] = v
 		}
-		if out[off], err = fold(n.Op, f, line); err != nil {
-			return nil, at(n.pos, err)
-		}
+		return nil
+	})
+	if err != nil {
+		return nil, at(n.pos, err)
 	}
 	if len(shape) == 0 {
 		return out[0], nil
