@@ -21,7 +21,8 @@ func (e *Env) apply(name string, args []Value) (Value, error) {
 		for root.parent != nil {
 			root = root.parent
 		}
-		scope := root.child()
+		// Globals are shared; the runtime is the caller's, which may be a fork.
+		scope := &Env{vars: map[string]Value{}, parent: root, rt: e.rt}
 		for i, p := range f.Params {
 			scope.vars[p] = args[i]
 		}
