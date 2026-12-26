@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -19,14 +18,20 @@ func TestExamples(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		env := newEnv()
-		env.rt.in = bufio.NewReader(strings.NewReader("1 2 3\n"))
-		env.rt.out = io.Discard
-		if strings.Contains(f, "grep") {
-			env.rt.in = bufio.NewReader(strings.NewReader("ERROR x\n"))
+		base := strings.TrimSuffix(f, ".vurn")
+		input, _ := os.ReadFile(base + ".in") // optional
+		want, err := os.ReadFile(base + ".out")
+		if err != nil {
+			t.Fatal(err)
 		}
+		env := newEnv()
+		var out strings.Builder
+		env.rt.in = bufio.NewReader(strings.NewReader(string(input)))
+		env.rt.out = &out
 		if err := run(env, string(src), nil); err != nil {
 			t.Errorf("%s: %v", f, err)
+		} else if out.String() != string(want) {
+			t.Errorf("%s:\ngot:\n%swant:\n%s", f, out.String(), want)
 		}
 	}
 }
