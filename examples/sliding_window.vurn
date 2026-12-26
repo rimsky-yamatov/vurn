@@ -1,0 +1,4 @@
+# The largest sum of 3 neighbours, two ways.
+x = [3 1 4 1 5 9 2 6]
+x !+[3 valid] !max -> out
+window(x, 3) !+{1} !max -> out
