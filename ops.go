@@ -16,7 +16,7 @@ func (n *Binary) Eval(e *Env) (Value, error) {
 	if err != nil {
 		return nil, err
 	}
-	v, err := zip(a, b, func(x, y Value) (Value, error) { return binary(n.Op, x, y) })
+	v, err := zipParallel(e.rt.threads, a, b, func(x, y Value) (Value, error) { return binary(n.Op, x, y) })
 	return v, at(n.pos, err)
 }
 

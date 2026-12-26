@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"io"
 	"os"
+	"runtime"
 )
 
 // Env holds variables. Assignment is always local; lookup walks outward.
@@ -17,9 +18,12 @@ type Env struct {
 type Runtime struct {
 	funcs map[string]*Func
 	depth int
-	in    *bufio.Reader
-	out   io.Writer
-	errw  io.Writer
+
+	threads       int
+	deterministic bool
+	in            *bufio.Reader
+	out           io.Writer
+	errw          io.Writer
 }
 
 func newEnv() *Env {
@@ -28,6 +32,8 @@ func newEnv() *Env {
 		in:    bufio.NewReader(os.Stdin),
 		out:   os.Stdout,
 		errw:  os.Stderr,
+
+		threads: runtime.NumCPU(),
 	}}
 }
 
