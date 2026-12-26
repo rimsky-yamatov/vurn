@@ -1,0 +1,4 @@
+# Box blur of a single bright pixel.
+img = full(0, [5 5])
+spot = reshape((0..24 == 12: 9) | 0, shape(img))
+spot !mean[3x3] -> out

@@ -1,0 +1,8 @@
+# Edge detection: local max minus local min.
+img = [[0 0 0 0 0 0]
+       [0 0 0 0 0 0]
+       [0 0 9 9 9 0]
+       [0 0 9 9 9 0]
+       [0 0 9 9 9 0]
+       [0 0 0 0 0 0]]
+(img !max[3x3]) - (img !min[3x3]) -> out
