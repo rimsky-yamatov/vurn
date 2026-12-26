@@ -17,3 +17,8 @@ func TestOrder(t *testing.T) {
 	check(t, "order([30 10 20]); sortby([\"c\" \"a\" \"b\"], [3 1 2])", "[1 2 0]\n[a b c]")
 	check(t, "pick([1 2 3], [1 2 3] > 1); find([5 6], 6)", "[2 3]\n1")
 }
+
+func TestGroups(t *testing.T) {
+	src := "k = [\"a\" \"b\" \"a\"]\nv = [1 2 5]\nuniq(k); countby(k); sumby(v, k); maxby(v, k); meanby(v, k)"
+	check(t, src, "[a b]\n[2 1]\n[6 2]\n[5 2]\n[3.0 2.0]")
+}
